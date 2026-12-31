@@ -1235,6 +1235,11 @@
     img.src = data.profile.photoFile;
     img.alt = data.profile.fullName;
     img.className = "cover-portrait-img";
+    img.loading = "eager";
+    img.setAttribute("fetchpriority", "high");
+    img.decoding = "async";
+    img.width = 295;
+    img.height = 370;
     const curtain = el("div", "portrait-curtain");
     curtain.setAttribute("aria-hidden", "true");
     frame.append(img, curtain);
@@ -1662,6 +1667,7 @@
     row.appendChild(actionLink("Download Resume", data.profile.resumeUrl, "btn btn-primary", { download: true, downloadName: data.profile.resumeUrl, icon: "download" }));
     const msgToggle = el("button", "btn btn-secondary", "Quick Message");
     msgToggle.type = "button";
+    msgToggle.setAttribute("aria-expanded", "false");
     row.appendChild(msgToggle);
 
     // Inline client-side mailto composer
@@ -1690,7 +1696,10 @@
       window.location.href = url;
     });
     composer.append(chipWrap, ta, sendBtn);
-    msgToggle.addEventListener("click", () => { composer.hidden = !composer.hidden; });
+    msgToggle.addEventListener("click", () => {
+      composer.hidden = !composer.hidden;
+      msgToggle.setAttribute("aria-expanded", String(!composer.hidden));
+    });
 
     card.append(el("span", "slide-eyebrow", data.contact.index), h2, st, emailBox, row, composer);
 
@@ -1710,7 +1719,13 @@
     };
     updateClock();
     window.setInterval(updateClock, 30000);
-    fl.append(el("span", "", `© ${data.profile.copyrightYear} ${data.profile.fullName} · ${data.profile.locationShort}`), clock);
+    const copySpan = el("span", "");
+    copySpan.append(
+      document.createTextNode("© "),
+      el("span", "", String(new Date().getFullYear())),
+      document.createTextNode(` ${data.profile.fullName} · ${data.profile.locationShort}`)
+    );
+    fl.append(copySpan, clock);
 
     const fr = el("div", "footer-right");
     const kbdBtn = el("button", "footer-link", "Shortcuts (?)");
@@ -2003,13 +2018,31 @@
       }
 
       if (e.key === "Escape") {
-        closeModal("cmd-palette");
-        closeModal("kbd-modal");
-        closeDrawer("sql-drawer");
-        closeDrawer("project-drawer");
         const pop = document.getElementById("studio-popover");
-        if (pop) pop.hidden = true;
-        if (activeNotifs.length) removeNotif(activeNotifs[activeNotifs.length - 1], false);
+        const cp = document.getElementById("cmd-palette");
+        const km = document.getElementById("kbd-modal");
+        const sd = document.getElementById("sql-drawer");
+        const pd = document.getElementById("project-drawer");
+        const navOpen = nav && nav.classList.contains("is-open");
+
+        if (pop && !pop.hidden) {
+          pop.hidden = true;
+          const sb = document.getElementById("studio-trigger");
+          if (sb) { sb.setAttribute("aria-expanded", "false"); sb.focus(); }
+        } else if (cp && !cp.hidden) {
+          closeModal("cmd-palette");
+        } else if (km && !km.hidden) {
+          closeModal("kbd-modal");
+        } else if (sd && !sd.hidden) {
+          closeDrawer("sql-drawer");
+        } else if (pd && !pd.hidden) {
+          closeDrawer("project-drawer");
+        } else if (navOpen) {
+          nav.classList.remove("is-open");
+          if (toggle) { toggle.setAttribute("aria-expanded", "false"); toggle.focus(); }
+        } else if (activeNotifs.length) {
+          removeNotif(activeNotifs[activeNotifs.length - 1], false);
+        }
         return;
       }
 
@@ -2159,6 +2192,38 @@
   renderContact(intro.replay);
   renderPrintResume();
   setupSpotlight();
+
+  // Dynamic Year Hooks
+  const currentYear = String(new Date().getFullYear());
+  document.querySelectorAll("[data-year]").forEach((n) => { n.textContent = currentYear; });
+
+  // 404-Proof Resume Download Handler (http/https HEAD check -> B&W print fallback)
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest('a[href$="resume.pdf"]');
+    if (!link) return;
+    const proto = window.location.protocol;
+    if (proto !== "http:" && proto !== "https:") return;
+    e.preventDefault();
+    const href = link.getAttribute("href");
+    fetch(href, { method: "HEAD" })
+      .then((res) => {
+        if (res.ok) {
+          const a = document.createElement("a");
+          a.href = href;
+          a.setAttribute("download", "Sriram_prasath_VS_Resume.pdf");
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+        } else {
+          showToast("resume.pdf not uploaded yet — opening print-ready B&W resume (Save as PDF).");
+          window.setTimeout(() => window.print(), 380);
+        }
+      })
+      .catch(() => {
+        showToast("resume.pdf not uploaded yet — opening print-ready B&W resume (Save as PDF).");
+        window.setTimeout(() => window.print(), 380);
+      });
+  });
 
   const cmd = setupCommandPalette(studio, intro.replay);
   setupNav(studio, cmd, intro.replay);

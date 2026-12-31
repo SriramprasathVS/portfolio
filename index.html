@@ -4,8 +4,43 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sriram prasath V S — Software &amp; Data Engineering</title>
-  <meta name="description" content="Editorial developer portfolio of Sriram prasath V S — Computer Science Engineering student focused on Data Engineering, SQL, MySQL, and Python.">
+  <meta name="description" content="Portfolio of Sriram prasath V S — B.E. Computer Science Engineering student in Coimbatore focused on SQL, MySQL, Python, and data-driven applications.">
+  <meta name="author" content="Sriram prasath V S">
+  <link rel="canonical" href="https://sriramprasathvs.github.io/portfolio/">
   <meta name="theme-color" content="#F6F5F1" id="meta-theme-color">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%231B3B6F'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23F6F5F1' font-family='system-ui,sans-serif' font-weight='700' font-size='26' letter-spacing='-1'%3ESP%3C/text%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sriram prasath V S">
+  <meta property="og:url" content="https://sriramprasathvs.github.io/portfolio/">
+  <meta property="og:title" content="Sriram prasath V S — Software &amp; Data Engineering">
+  <meta property="og:description" content="B.E. CSE student in Coimbatore focused on SQL, MySQL relational design, and Python data applications.">
+  <meta property="og:image" content="https://sriramprasathvs.github.io/portfolio/profile.jpg">
+  <meta property="og:image:alt" content="Portrait of Sriram prasath V S">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Sriram prasath V S — Software &amp; Data Engineering">
+  <meta name="twitter:description" content="B.E. CSE student in Coimbatore focused on SQL, MySQL, and Python data applications.">
+  <meta name="twitter:image" content="https://sriramprasathvs.github.io/portfolio/profile.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Sriram prasath V S",
+    "url": "https://sriramprasathvs.github.io/portfolio/",
+    "email": "mailto:sriramprasath92@gmail.com",
+    "image": "https://sriramprasathvs.github.io/portfolio/profile.jpg",
+    "sameAs": ["https://github.com/SriramprasathVS"],
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "KPR Institute of Engineering and Technology"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Coimbatore",
+      "addressRegion": "Tamil Nadu",
+      "addressCountry": "IN"
+    }
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -13,7 +48,12 @@
     (function () {
       try {
         var r = document.documentElement;
-        if (window.localStorage.getItem("theme") === "dark") r.setAttribute("data-theme", "dark");
+        var t = window.localStorage.getItem("theme");
+        if (t === "dark") {
+          r.setAttribute("data-theme", "dark");
+          var mt = document.getElementById("meta-theme-color");
+          if (mt) mt.setAttribute("content", "#0D0D0F");
+        }
         var a = window.localStorage.getItem("accent");
         if (a === "oxford" || a === "forest" || a === "graphite") r.setAttribute("data-accent", a);
         var f = window.localStorage.getItem("fontMode");
@@ -21,7 +61,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=19">
+  <link rel="stylesheet" href="styles.css?v=20">
   <noscript>
     <style>#intro-overlay { display: none !important; }</style>
   </noscript>
@@ -50,7 +90,7 @@
     <div class="sheet-corner sheet-corner--br" aria-hidden="true"></div>
 
     <div class="sheet-stage">
-      <p class="sheet-label">PORTFOLIO · EDITION 2026</p>
+      <p class="sheet-label">PORTFOLIO · EDITION <span data-year>2026</span></p>
       <div class="sheet-name-mask">
         <div class="sheet-name intro-name">
           <span class="sheet-name-sans">Sriram</span>
@@ -187,7 +227,7 @@
   <article class="print-resume" id="print-resume" aria-hidden="true"></article>
 
   <!-- Skill Click Notification Stack -->
-  <div class="notif-stack" id="notif-stack" aria-live="polite" aria-atomic="false"></div>
+  <div class="notif-stack" id="notif-stack" aria-live="polite" aria-atomic="true"></div>
 
   <!-- Simple Status Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
@@ -256,7 +296,7 @@
     </div>
   </noscript>
 
-  <script src="data.js?v=19" defer></script>
-  <script src="app.js?v=19" defer></script>
+  <script src="data.js?v=20" defer></script>
+  <script src="app.js?v=20" defer></script>
 </body>
 </html>
