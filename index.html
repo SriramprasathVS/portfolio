@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en" data-accent="oxford" data-font="editorial">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sriram prasath V S — Software &amp; Data Engineering</title>
+  <meta name="description" content="Editorial developer portfolio of Sriram prasath V S — Computer Science Engineering student focused on Data Engineering, SQL, MySQL, and Python.">
+  <meta name="theme-color" content="#F6F5F1" id="meta-theme-color">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var r = document.documentElement;
+        if (window.localStorage.getItem("theme") === "dark") r.setAttribute("data-theme", "dark");
+        var a = window.localStorage.getItem("accent");
+        if (a === "oxford" || a === "forest" || a === "graphite") r.setAttribute("data-accent", a);
+        var f = window.localStorage.getItem("fontMode");
+        if (f === "editorial" || f === "engineer") r.setAttribute("data-font", f);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css?v=18">
+  <noscript>
+    <style>#intro-overlay { display: none !important; }</style>
+  </noscript>
+</head>
+<body>
+  <!-- Subtle Paper Grain & Calm Coordinate Canvas -->
+  <canvas id="bg-canvas" class="bg-canvas" aria-hidden="true"></canvas>
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Reading Progress Bar (2px top hairline) -->
+  <div class="reading-progress-track" aria-hidden="true">
+    <div class="reading-progress-bar" id="reading-progress"></div>
+  </div>
+
+  <!-- Opening Animation: "Editorial Name Press & Sheet Lift" (~1.55s) -->
+  <div
+    id="intro-overlay"
+    class="intro-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Portfolio cover. Click or press Escape to enter."
+  >
+    <div class="sheet-corner sheet-corner--tl" aria-hidden="true"></div>
+    <div class="sheet-corner sheet-corner--tr" aria-hidden="true"></div>
+    <div class="sheet-corner sheet-corner--bl" aria-hidden="true"></div>
+    <div class="sheet-corner sheet-corner--br" aria-hidden="true"></div>
+
+    <div class="sheet-stage">
+      <p class="sheet-label">PORTFOLIO · EDITION 2026</p>
+      <div class="sheet-name-mask">
+        <div class="sheet-name intro-name">
+          <span class="sheet-name-sans">Sriram</span>
+          <em class="sheet-name-serif intro-serif">prasath</em>
+          <span class="sheet-name-initials intro-initials">V S</span>
+        </div>
+      </div>
+      <div class="sheet-rule" aria-hidden="true"></div>
+      <div class="sheet-meta">
+        <span>COIMBATORE, IN · B.E. CSE</span>
+        <span class="sheet-counter" id="sheet-counter">00</span>
+      </div>
+    </div>
+  </div>
+
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Sticky Editorial Navbar (66px) -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#intro" aria-label="Sriram prasath V S — Back to top">
+        <span class="brand-mark" aria-hidden="true">SP</span>
+        <span class="brand-text" id="brand-wordmark">Sriram prasath V S</span>
+      </a>
+
+      <div class="header-right">
+        <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+          <a href="#experience">Experience</a>
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+          <a href="#credentials">Credentials</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="header-controls">
+          <button
+            type="button"
+            class="cmd-cap"
+            id="cmd-trigger"
+            aria-label="Open command palette (Ctrl+K)"
+            aria-haspopup="dialog"
+            aria-controls="cmd-palette"
+          >
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="9" cy="9" r="5.5"></circle>
+              <path d="M13.5 13.5L17 17"></path>
+            </svg>
+            <span class="cmd-cap-text">Ctrl K</span>
+          </button>
+
+          <button
+            type="button"
+            class="icon-btn"
+            id="studio-trigger"
+            aria-label="Studio appearance settings"
+            aria-expanded="false"
+            aria-controls="studio-popover"
+            title="Studio settings"
+          >
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 6h12M4 10h12M4 14h12"></path>
+              <circle cx="8" cy="6" r="1.5" fill="var(--surface)"></circle>
+              <circle cx="13" cy="10" r="1.5" fill="var(--surface)"></circle>
+              <circle cx="7" cy="14" r="1.5" fill="var(--surface)"></circle>
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            class="icon-btn"
+            id="theme-toggle"
+            aria-label="Switch to dark mode"
+            title="Toggle theme (T)"
+          ></button>
+
+          <button
+            type="button"
+            class="icon-btn nav-toggle"
+            id="nav-toggle"
+            aria-expanded="false"
+            aria-controls="primary-nav"
+            aria-label="Toggle navigation menu"
+          >
+            <span class="nav-bar" aria-hidden="true"></span>
+            <span class="nav-bar" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Studio Customizer Popover -->
+    <div class="studio-popover" id="studio-popover" role="dialog" aria-label="Appearance settings" hidden>
+      <div class="studio-group">
+        <span class="studio-label">Theme</span>
+        <div class="studio-seg" role="group" aria-label="Color mode">
+          <button type="button" class="studio-opt" data-set-theme="light">Light</button>
+          <button type="button" class="studio-opt" data-set-theme="dark">Dark</button>
+        </div>
+      </div>
+      <div class="studio-group">
+        <span class="studio-label">Accent</span>
+        <div class="studio-seg" role="group" aria-label="Accent palette">
+          <button type="button" class="studio-opt" data-set-accent="oxford">Oxford</button>
+          <button type="button" class="studio-opt" data-set-accent="forest">Forest</button>
+          <button type="button" class="studio-opt" data-set-accent="graphite">Graphite</button>
+        </div>
+      </div>
+      <div class="studio-group">
+        <span class="studio-label">Typography</span>
+        <div class="studio-seg" role="group" aria-label="Font mode">
+          <button type="button" class="studio-opt" data-set-font="editorial">Editorial</button>
+          <button type="button" class="studio-opt" data-set-font="engineer">Engineer</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Right-Side Slide Dot Rail -->
+  <nav class="slide-rail" id="slide-rail" aria-label="Slide navigation">
+    <span class="rail-readout" id="rail-readout">01 / 06</span>
+    <div class="rail-dots" id="rail-dots"></div>
+  </nav>
+
+  <main id="main-content" class="page-main">
+    <section class="slide hero-slide" id="intro" data-slide-label="Intro" data-watermark="01" aria-labelledby="hero-title"></section>
+    <section class="slide slide--soft" id="experience" data-slide-label="Experience" data-watermark="02" aria-labelledby="experience-heading"></section>
+    <section class="slide" id="projects" data-slide-label="Projects" data-watermark="03" aria-labelledby="projects-heading"></section>
+    <section class="slide slide--soft" id="skills" data-slide-label="Skills" data-watermark="04" aria-labelledby="skills-heading"></section>
+    <section class="slide" id="credentials" data-slide-label="Credentials" data-watermark="05" aria-labelledby="credentials-heading"></section>
+    <section class="slide slide--soft contact-slide" id="contact" data-slide-label="Contact" data-watermark="06" aria-labelledby="contact-heading"></section>
+  </main>
+
+  <!-- Print-only Minimal B&W ATS Resume -->
+  <article class="print-resume" id="print-resume" aria-hidden="true"></article>
+
+  <!-- Skill Click Notification Stack -->
+  <div class="notif-stack" id="notif-stack" aria-live="polite" aria-atomic="false"></div>
+
+  <!-- Simple Status Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Slide-Over SQL Workbench Drawer -->
+  <div class="drawer" id="sql-drawer" role="dialog" aria-modal="true" aria-labelledby="sql-drawer-heading" hidden>
+    <div class="drawer-backdrop" data-close-drawer="sql-drawer"></div>
+    <div class="drawer-panel drawer-panel--sql">
+      <h2 id="sql-drawer-heading" class="sr-only">SQL Workbench</h2>
+      <div id="sql-drawer-content" class="drawer-fill"></div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Project Architecture Drawer -->
+  <div class="drawer" id="project-drawer" role="dialog" aria-modal="true" aria-labelledby="project-drawer-heading" hidden>
+    <div class="drawer-backdrop" data-close-drawer="project-drawer"></div>
+    <div class="drawer-panel drawer-panel--proj">
+      <h2 id="project-drawer-heading" class="sr-only">Project Architecture</h2>
+      <div id="project-drawer-content" class="drawer-fill"></div>
+    </div>
+  </div>
+
+  <!-- Ctrl+K Quick Command Palette -->
+  <div class="modal" id="cmd-palette" role="dialog" aria-modal="true" aria-labelledby="cmd-label" hidden>
+    <div class="modal-backdrop" data-close-modal="cmd-palette"></div>
+    <div class="modal-dialog cmd-dialog">
+      <div class="cmd-input-row">
+        <svg class="cmd-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="9" cy="9" r="5.5"></circle>
+          <path d="M13.5 13.5L17 17"></path>
+        </svg>
+        <label id="cmd-label" for="cmd-input" class="sr-only">Search commands</label>
+        <input id="cmd-input" class="cmd-input" type="text" placeholder="Jump to a section or run a command..." autocomplete="off" spellcheck="false">
+        <kbd class="kbd-cap">Esc</kbd>
+      </div>
+      <ul class="cmd-list" id="cmd-list" role="listbox" aria-label="Commands"></ul>
+    </div>
+  </div>
+
+  <!-- Keyboard Shortcuts Modal (?) -->
+  <div class="modal" id="kbd-modal" role="dialog" aria-modal="true" aria-labelledby="kbd-title" hidden>
+    <div class="modal-backdrop" data-close-modal="kbd-modal"></div>
+    <div class="modal-dialog kbd-dialog">
+      <div class="kbd-head">
+        <h2 id="kbd-title" class="kbd-title">Keyboard Shortcuts</h2>
+        <button type="button" class="icon-btn icon-btn--sm" data-close-modal="kbd-modal" aria-label="Close shortcuts">×</button>
+      </div>
+      <div class="kbd-grid">
+        <div class="kbd-row"><kbd class="kbd-cap">↑ / ↓</kbd><span>Previous / next slide</span></div>
+        <div class="kbd-row"><kbd class="kbd-cap">Ctrl K</kbd><span>Open command palette</span></div>
+        <div class="kbd-row"><kbd class="kbd-cap">S</kbd><span>Open SQL drawer</span></div>
+        <div class="kbd-row"><kbd class="kbd-cap">T</kbd><span>Toggle light / dark theme</span></div>
+        <div class="kbd-row"><kbd class="kbd-cap">R</kbd><span>Replay opening cover</span></div>
+        <div class="kbd-row"><kbd class="kbd-cap">P</kbd><span>Print B&amp;W ATS resume</span></div>
+        <div class="kbd-row"><kbd class="kbd-cap">?</kbd><span>Show this shortcut guide</span></div>
+        <div class="kbd-row"><kbd class="kbd-cap">Esc</kbd><span>Close active overlay</span></div>
+      </div>
+    </div>
+  </div>
+
+  <noscript>
+    <div class="noscript-note">
+      <div class="container">
+        <p><strong>Sriram prasath V S</strong> — Computer Science Engineering Student · Coimbatore, Tamil Nadu, India. Email: <a href="mailto:sriramprasath92@gmail.com">sriramprasath92@gmail.com</a>.</p>
+      </div>
+    </div>
+  </noscript>
+
+  <script src="data.js?v=18" defer></script>
+  <script src="app.js?v=18" defer></script>
+</body>
+</html>
